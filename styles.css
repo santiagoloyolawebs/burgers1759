@@ -1,0 +1,44 @@
+/* ========================================================
+   ESTILOS PERSONALIZADOS (Complemento a Tailwind CSS)
+   ======================================================== */
+
+/* 1. Ocultar scrollbar en los filtros horizontales (Mantiene la funcionalidad de scroll) */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;  /* Soporte para IE y Edge */
+    scrollbar-width: none;     /* Soporte para Firefox */
+}
+
+/* 2. Scrollbar estilizada y moderna para el Modal y el Carrito Lateral */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f9fafb; /* Color muy suave, equivalente a gray-50 */
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #d1d5db; /* Gris medio para el indicador */
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #de8f2d; /* Color actualizado */
+}
+
+/* 3. Utilidad para bloquear el scroll de la página al abrir modales/carritos */
+body.modal-open {
+    overflow: hidden;
+    /* Añade un padding a la derecha igual al ancho de una scrollbar típica 
+       para evitar que el contenido "salte" o se desplace hacia los lados 
+       cuando la barra nativa del navegador desaparece */
+    padding-right: 15px; 
+}
+
+/* 4. Ajustes menores para evitar selección accidental de texto en controles numéricos */
+#btn-qty-minus, #btn-qty-plus {
+    user-select: none;
+    -webkit-user-select: none;
+}
